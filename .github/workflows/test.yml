@@ -19,11 +19,12 @@ jobs:
     timeout-minutes: 5
     strategy:
       matrix:
-        # 3.9 has no tomllib: the no-leak fallback in audit.py must be tested there too.
-        python: ['3.9', '3.x']
+        # 3.9 has no tomllib: the no-leak fallback in audit.py must be tested there too. Official images,
+        # so the test doesn't depend on which Pythons the runner image still ships.
+        python: ['3.9', '3']
+    container: python:${{ matrix.python }}-slim
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
         with:
-          python-version: ${{ matrix.python }}
+          persist-credentials: false
       - run: python -m unittest -v test_audit
